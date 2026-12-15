@@ -1,2 +1,3 @@
-# KIP_KULIAH_RISCIHAJAPURNAMASARI
-Aplikasi web sistem pendukung keputusan KIP kuliah berbasis fuzzy decision support system dengan database relasional Real-Team dan 4 portal Antar muka Khusus
+# SPK KIP Kuliah Universitas Lembah Dempo (Metode FDSS)
+
+Aplikasi Web Sistem Pendukung Keputusan KIP Kuliah berbasis Fuzzy Decision Support System dengan Database Relasional Real-Time dan 4 Portal Antarmuka Khusus.
