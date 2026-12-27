@@ -177,7 +177,38 @@ def evaluate_applicant(row, cfg):
 
     detail["Prestasi & Tanggungan"] = p_prestasi + p_tanggungan
 
-    SKOR_MIN, SKOR_MAX = 115.0, 810.0
+    # 15. Poin Jarak Kota
+    try:
+        jarak = float(row.get("jarak pusat kota (km)", 0))
+    except (TypeError, ValueError):
+        jarak = 0.0
+
+    poin_jarak = 0
+    for aturan in cfg["aturan_jarak_kota"]:
+        if jarak <= aturan["maks_km"]:
+            poin_jarak = aturan["poin"]
+            break
+
+    skor += poin_jarak
+    detail["Jarak Kota"] = poin_jarak
+
+    # Batas skor setelah ditambah jarak kota
+    SKOR_MIN = (
+        min(bk["desil"].values())
+        + 3 * bu["P6"]
+        + 5 * bu["P5"]
+        + 3 * bu["P4"]
+        + bu["P3"]
+        + min(a["poin"] for a in cfg["aturan_jarak_kota"])
+    )
+    SKOR_MAX = (
+        bk["aktif_dtsen"]
+        + max(bk["desil"].values())
+        + bk["no_kip"]
+        + bk["no_kks"]
+        + 12 * bu["P1"]
+        + max(a["poin"] for a in cfg["aturan_jarak_kota"])
+    )
     if gagal_mutlak:
         indeks_fuzzy = 0.0
         kategori_fdss = "TIDAK MEMENUHI SYARAT"

@@ -593,6 +593,13 @@ elif selected_portal == "🎓 Portal Calon Pendaftar KIP":
                 listrik_s = st.selectbox("Sumber Listrik", ["Tidak Ada Listrik", "Menumpang (Sambungan dari pihak lain)", "Genset / Mandiri", "PLN"])
                 tanah_s = st.selectbox("Luas Tanah", ["Tidak Memiliki Tanah (0 M2)", "Sangat Sempit / Padat (< 50 M2)", "Sederhana / Standar Subsidi (50-100 M2)", "Menengah Luas (101-200 M2)", "Sangat Luas (> 200 M2)"])
                 bangunan_s = st.selectbox("Sumber / Luas Bangunan", ["Sangat Sempit / Hunian Darurat (< 21 M2)", "Kecil / Standar MBR (21 - 36 M2)", "Sederhana Menengah (37-60 M2)", "Menengah Luas (61-100 M2)", "Besar (> 100 M2)"])
+                jarak_s = st.number_input(
+    "Jarak Pusat Kota (KM)",
+    min_value=1.0,
+    max_value=60.0,
+    value=5.0,
+    step=1.0
+)
                 air_s = st.selectbox("Sumber Air", ["Mata Air", "Sungai / Danau / Waduk", "Air Hujan", "Sumur Gali Terlindung", "Sumur Gali Tidak Terlindung", "Sumur Bor / Pompa Listrik", "Air Isi Ulang (Depot)", "Air Kemasan Bermerek", "Leding / PDAM"])
                 mck_s = st.selectbox("MCK", ["Berbagi Pakai", "Kepemilikan Sendiri Diluar", "Kepemilikan Sendiri Didalam"])
 
@@ -604,7 +611,9 @@ elif selected_portal == "🎓 Portal Calon Pendaftar KIP":
                 "Pekerjaan Ayah": pk_ayah, "Pekerjaan Ibu": pk_ibu,
                 "Penghasilan Ayah": ph_ayah, "Penghasilan Ibu": ph_ibu,
                 "Kepemilikan Rumah": rumah_s, "Sumber Listrik": listrik_s,
-                "Luas Tanah": tanah_s, "Luas Bangunan": bangunan_s,
+                "Luas Tanah": tanah_s,
+"Luas Bangunan": bangunan_s,
+"Jarak Pusat Kota (KM)": jarak_s,
                 "Sumber Air": air_s, "MCK": mck_s,
                 "Prestasi Siswa": prestasi_s, "Jumlah Tanggungan": tanggungan_s
             }
@@ -783,9 +792,11 @@ elif selected_portal == "📋 Portal Operator Seleksi":
 
     with tab_op3:
         conn = get_db_connection()
-        df_nom = pd.read_sql_query("SELECT * FROM calon_penerima ORDER BY indeks_fuzzy DESC", conn)
-        conn.close()
-        st.dataframe(df_nom, use_container_width=True, hide_index=True)
+        df_nom = pd.read_sql_query(
+            "SELECT * FROM calon_penerima "
+            "ORDER BY indeks_fuzzy DESC, nama_siswa ASC",
+            conn
+        )
 
         if not df_nom.empty:
             fig_rank = px.bar(
