@@ -32,7 +32,7 @@ def evaluate_applicant(row, cfg):
             detail["Desil DTSEN"] = bk["desil"][str(d)]
         elif d >= 5:
             gagal_mutlak = True
-            alasan_gugur.append(f"Terdeteksi pada Desil {d} (Aturan: Desil 5-10 Tidak Memenuhi Syarat)")
+            alasan_gugur.append(f"Terdeteksi pada Desil {d} (Aturan: Desil 5-10 GUGUR ADMINISTRATIF)")
             detail["Desil DTSEN"] = 0
     else:
         detail["Desil DTSEN"] = 0
@@ -211,7 +211,7 @@ def evaluate_applicant(row, cfg):
     )
     if gagal_mutlak:
         indeks_fuzzy = 0.0
-        kategori_fdss = "TIDAK MEMENUHI SYARAT"
+        kategori_fdss = "GUGUR ADMINISTRATIF"
     else:
         indeks_fuzzy = float(np.clip((skor - SKOR_MIN) / (SKOR_MAX - SKOR_MIN), 0.0, 1.0))
         fm = cfg["fuzzy_membership"]
